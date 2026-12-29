@@ -1,5 +1,14 @@
 {
   "name": "vob",
-  "description": "vob vocabulary tools for Claude Code",
-  "version": "0.1.0"
+  "description": "vob vocabulary learning in Claude Code: MCP server, skills and the /vob-dash pane",
+  "version": "0.2.0",
+  "author": { "name": "bachxoai" },
+  "userConfig": {
+    "server_url": {
+      "type": "string",
+      "title": "vob server URL",
+      "description": "The MCP address shown on the vob website, like https://<domain>/mcp",
+      "required": false
+    }
+  }
 }
