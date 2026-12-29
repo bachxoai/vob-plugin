@@ -1,7 +1,7 @@
 {
   "name": "vob",
   "description": "vob vocabulary learning in Claude Code: MCP server, skills and the /vob-dash pane",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": { "name": "bachxoai" },
   "userConfig": {
     "server_url": {

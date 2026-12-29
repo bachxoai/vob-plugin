@@ -21,7 +21,9 @@ Report "saved" only when the tool confirms it. Retry a rejected save at most twi
    has none before it is submitted.
 2. Grade each answer of the page.
 3. Call `save_grades` with one result per question. Resend only the results rejected as
-   `incomplete`. Do not resend `already_graded`, `cancelled`, `expired`, `not_pending` or
+   `incomplete` or `invalid_errors`, fixed as their `message` says. If `errors` are still rejected
+   after 2 retries, send that result once more without `errors` (beyond the retry limit) so the
+   answer is still graded. Do not resend `already_graded`, `cancelled`, `expired`, `not_pending` or
    `not_found`; tell the user instead.
 4. If `nextCursor` is present, call `get_questions` again with it, only after the page was saved.
 5. Say how many answers were graded and give the `url` returned by the tool.
@@ -62,6 +64,27 @@ Grade the whole answer once; `Good` and `Easy` are as in the table above.
 
 - `correctedText`: for E13 the whole corrected paragraph. Otherwise the corrected sentence in the word's language; copy a correct answer unchanged.
 - `feedback`: a short explanation in `nativeLanguage`, at most 500 characters.
+- `errors`: the mistakes of an E10, E11 or E13 answer; leave it out when there is none.
+
+## Errors
+
+The website marks each entry on the learner's answer.
+
+| `type`        | Use for                                                     |
+| ------------- | ----------------------------------------------------------- |
+| `grammar`     | Grammar: tense, agreement, article, word form, word order   |
+| `word_choice` | A wrong word or collocation                                 |
+| `spelling`    | Spelling, punctuation, capitalization                       |
+| `suggestion`  | Not wrong, but there is a more natural way to say it        |
+
+- `original`: the shortest part that makes sense, copied character by character from `answerText`
+  (same quotes and spaces).
+- `occurrence`: which appearance of `original` in the whole answer, from 1 (default); matches inside
+  another word do not count.
+- `replacement`: what it should be. To remove or add a word, include its neighbor in both `original`
+  and `replacement`.
+- `explanation`: why, in `nativeLanguage`, at most 500 characters.
+- Entries must not overlap; merge two mistakes on the same words into one.
 
 ## Rules
 
