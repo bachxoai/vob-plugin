@@ -1,0 +1,7 @@
+{
+  "name": "vob",
+  "owner": { "name": "bachxoai" },
+  "plugins": [
+    { "name": "vob", "source": "./plugins/vob", "description": "vob vocabulary tools for Claude Code" }
+  ]
+}
